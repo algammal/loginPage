@@ -1,6 +1,19 @@
 import React from 'react';
+import { useEffect } from 'react';
+import { login } from '../services/authService';
 
 const LoginPage: React.FC = () => {
+  useEffect(() => {
+    const performLogin = async () => {
+      const result = await login(
+        "admin@test.com",
+        "123456"
+      );
+      console.log(result);
+    };
+
+    performLogin();
+  }, []);
   return (
     <div className="flex min-h-screen bg-gray-950 font-sans text-gray-100 selection:bg-indigo-500/30">
       {/* Left side - Visual/Brand element */}
@@ -9,7 +22,7 @@ const LoginPage: React.FC = () => {
         <div className="absolute top-[-10%] left-[-10%] w-96 h-96 bg-indigo-600 rounded-full mix-blend-screen filter blur-[128px] opacity-30 animate-blob"></div>
         <div className="absolute top-[20%] right-[-10%] w-96 h-96 bg-purple-600 rounded-full mix-blend-screen filter blur-[128px] opacity-30 animate-blob animation-delay-2000"></div>
         <div className="absolute bottom-[-20%] left-[20%] w-96 h-96 bg-blue-600 rounded-full mix-blend-screen filter blur-[128px] opacity-30 animate-blob animation-delay-4000"></div>
-        
+
         {/* Abstract Pattern overlay */}
         <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMSIgY3k9IjEiIHI9IjEiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC4wNSkiLz48L3N2Zz4=')] opacity-50 z-0"></div>
 
@@ -20,7 +33,7 @@ const LoginPage: React.FC = () => {
             </svg>
           </div>
           <h1 className="text-5xl font-extrabold tracking-tight text-white mb-6 leading-tight">
-            Elevate your <br/>
+            Elevate your <br />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400">digital experience</span>
           </h1>
           <p className="text-lg text-gray-400 leading-relaxed">
@@ -106,9 +119,9 @@ const LoginPage: React.FC = () => {
               </div>
 
               <div className="text-sm">
-                <a href="#" className="font-medium text-indigo-400 hover:text-indigo-300 transition-colors">
+                <button type="button" className="font-medium text-indigo-400 hover:text-indigo-300 transition-colors">
                   Forgot password?
-                </a>
+                </button>
               </div>
             </div>
 
@@ -147,12 +160,12 @@ const LoginPage: React.FC = () => {
               </button>
             </div>
           </div>
-          
+
           <p className="mt-8 text-center text-sm text-gray-500">
             Don't have an account?{' '}
-            <a href="#" className="font-semibold text-indigo-400 hover:text-indigo-300 transition-colors">
+            <button type="button" className="font-semibold text-indigo-400 hover:text-indigo-300 transition-colors">
               Sign up for free
-            </a>
+            </button>
           </p>
         </div>
       </div>
