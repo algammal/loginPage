@@ -1,9 +1,11 @@
 import React from 'react';
 import { useState, useCallback } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { login } from '../services/authService';
 import { ApiError } from '../services/errors/errors';
 
 const LoginPage: React.FC = () => {
+    const navigate = useNavigate();
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [error, setError] = useState('');
@@ -23,6 +25,8 @@ const LoginPage: React.FC = () => {
                 password
             );
             console.log(user);
+            // Navigate to home page on success
+            navigate('/');
         } catch (error) {
             if (error instanceof ApiError) {
                 setError(error.message);

@@ -1,3 +1,4 @@
+import api from "../api/axios";
 import axios from "axios";
 import {tokenManager} from '../auth/tokenManger';
 import { ApiError } from "./errors/errors";
@@ -8,7 +9,7 @@ export const login = async (
   password: string
 ) => {
   try {
-    const response = await axios.post(
+    const response = await api.post(
       "/api/login",
       { email, password }
     );
@@ -37,7 +38,7 @@ export const login = async (
 export const refresh = async (
     refreshToken: string
 ) => {
-    const response = await axios.post(
+    const response = await api.post(
         "/api/refresh",
         {
             refreshToken,
@@ -49,7 +50,7 @@ export const refresh = async (
 export const getMe = async (
     accessToken: string
 ) => {
-    const response = await axios.post(
+    const response = await api.post(
         "/api/me",
         {
             accessToken,
@@ -59,7 +60,7 @@ export const getMe = async (
     return response.data;
 };
 export const logout = async () => {
-    const response = await axios.post("/api/logout");
+    const response = await api.post("/api/logout");
 
     return response.data;
 };
@@ -74,7 +75,7 @@ export const register = async ({
     name: string;
     accessToken: string;
 }) => {
-    const response = await axios.post("/api/register", {
+    const response = await api.post("/api/register", {
         email,
         password,
         name,
@@ -92,7 +93,7 @@ export const updateProfile = async ({
     email: string;
     accessToken: string;
 }) => {
-    const response = await axios.post(
+    const response = await api.post(
         "/api/user/update",
         {
             name,
@@ -109,7 +110,7 @@ export const getAdminUsers = async ({
     accessToken: string;
 
 }) => {
-    const response = await axios.get(
+    const response = await api.get(
         "/api/admin/users",
         {
             headers: {
@@ -127,7 +128,7 @@ export const deleteUser = async ({
     accessToken: string;
     id: number;
 }) => {
-    const response = await axios.post(
+    const response = await api.post(
         "/api/admin/users/delete",
         {
             id,
